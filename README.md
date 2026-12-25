@@ -4,11 +4,11 @@
 
 在「逛开源」刷图文卡片，读中文导读、README 和源码。在「玩Vibe」上下滑动切换作品，点「玩一玩」直接体验，也可以用「＋」投稿。
 
-[官网](https://vibebook.liuwa.xyz/) · [安卓 2.2.0 下载](https://vibebook.liuwa.xyz/#android) · [App Store](https://apps.apple.com/app/id6848939873) · [使用帮助](https://vibebook.liuwa.xyz/support) · [隐私政策](https://vibebook.liuwa.xyz/privacy) · [安全说明](SECURITY.md) · [MIT 许可证](LICENSE)
+[官网](https://vibebook.liuwa.xyz/) · [安卓 2.2.1 下载](https://vibebook.liuwa.xyz/#android) · [App Store](https://apps.apple.com/app/id6848939873) · [使用帮助](https://vibebook.liuwa.xyz/support) · [隐私政策](https://vibebook.liuwa.xyz/privacy) · [安全说明](SECURITY.md) · [MIT 许可证](LICENSE)
 
 安卓用户可以直接覆盖安装，保留本机收藏和笔记。旧版更新器仍可通过[原官网](https://gitbook.liuwa.xyz/)获取新版本。仓库地址保留 `zhulin025/GitBook`，原有链接继续有效。iOS 上架名称和版本以 App Store 为准。
 
-本次安卓发行提供签名 APK。下方构建说明对应当前公开的 iOS 源码，GitHub 自动生成的源码压缩包不包含完整的安卓 2.2.0 源码。
+本次安卓发行提供签名 APK。下方构建说明对应当前公开的 iOS 源码，GitHub 自动生成的源码压缩包不包含完整的安卓 2.2.1 源码。
 
 ![开源项目浏览、热榜、源码和收藏界面](Docs/Preview.png)
 

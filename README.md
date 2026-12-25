@@ -1,12 +1,16 @@
-# GitBook for iOS
+# VibeBook（曾用名：GitBook）
 
-**像刷小红书一样，逛GitHub。**
+**像刷小红书一样逛 GitHub，像刷抖音一样玩 Vibe Coding 作品。**
 
-用双列图文卡片和中文导读发现开源项目。先看效果图，遇到感兴趣的项目再读 README、源码和最近的提交。无需登录就能浏览公开仓库、收藏项目和记录私人笔记。
+在「逛开源」刷图文卡片，读中文导读、README 和源码。在「玩Vibe」上下滑动切换作品，点「玩一玩」直接体验，也可以用「＋」投稿。
 
-[官网](https://gitbook.liuwa.xyz/) · [使用帮助](https://gitbook.liuwa.xyz/support) · [隐私政策](https://gitbook.liuwa.xyz/privacy) · [安全说明](SECURITY.md) · [MIT 许可证](LICENSE)
+[官网](https://vibebook.liuwa.xyz/) · [安卓 2.2.0 下载](https://vibebook.liuwa.xyz/#android) · [App Store](https://apps.apple.com/app/id6848939873) · [使用帮助](https://vibebook.liuwa.xyz/support) · [隐私政策](https://vibebook.liuwa.xyz/privacy) · [安全说明](SECURITY.md) · [MIT 许可证](LICENSE)
 
-![GitBook 的发现、项目详情、热榜、源码和收藏界面](Docs/Preview.png)
+安卓用户可以直接覆盖安装，保留本机收藏和笔记。旧版更新器仍可通过[原官网](https://gitbook.liuwa.xyz/)获取新版本。仓库地址保留 `zhulin025/GitBook`，原有链接继续有效。iOS 上架名称和版本以 App Store 为准。
+
+本次安卓发行提供签名 APK。下方构建说明对应当前公开的 iOS 源码，GitHub 自动生成的源码压缩包不包含完整的安卓 2.2.0 源码。
+
+![开源项目浏览、热榜、源码和收藏界面](Docs/Preview.png)
 
 ## 快速运行
 
@@ -56,10 +60,10 @@ open GitBook.xcodeproj
 - 总榜随包附带前 16 个仓库的采集快照。分时热榜使用 [ClickHouse 公开 GitHub 事件库](https://clickhouse.com/demos/explore-github-with-clickhouse-powered-real-time-analytics) 的 WatchEvent。以数据集最新事件时间为截止点，回溯 24、72、168 小时。库可能漏采或有延迟，事件数未扣除取消标星。榜单标注 UTC 截止时间。查询只包含固定统计语句和天数。
 - 从「关注 → 去授权登录」或「我的 → 连接 GitHub」进入，默认点「使用 GitHub 登录」。已经连接过的设备可点「重新授权 GitHub」。通过系统网页核对应用和账号，确认后自动返回。GitHub 可能要求登录或二次验证。无需手填 GitBook 短码。
 - 如需备用方式，展开「设备授权」，点击「获取一次性授权码」。页面会显示短码和倒计时。点「复制并打开 GitHub」才会复制到本机剪贴板并打开 iOS 系统登录窗口。按提示登录，在 [GitHub 设备验证页](https://github.com/login/device) 粘贴短码，核对自己配置的应用与开发者后确认。请勿将短码发给他人。
-- 设备授权确认后，GitBook 按 GitHub 要求的时间间隔检查授权。拿到授权结果时系统窗口自动关闭，账号验证成功后回到原页面。手动关窗不会取消授权，回到前台会继续检查。临时网络中断会在短码有效期内自动重试。若已授权但读取账号多次失败，请点「重试读取账号」，无需重填短码。
+- 设备授权确认后，VibeBook 按 GitHub 要求的时间间隔检查授权。拿到授权结果时系统窗口自动关闭，账号验证成功后回到原页面。手动关窗不会取消授权，回到前台会继续检查。临时网络中断会在短码有效期内自动重试。若已授权但读取账号多次失败，请点「重试读取账号」，无需重填短码。
 - 显式取消、离开账号页或系统终止进程都会丢弃未完成的登录进度。GitHub 拒绝授权或短码过期时需重新获取短码。完成登录后才保存已验证的凭据。
 - 应用通过 [GitHub OAuth 网页或设备授权](https://docs.github.com/zh/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps) 获取凭据。管理 Star 和公开回复使用 [public_repo 权限](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps)，该权限还允许其他公开仓库写入。未申请私有仓库访问权限。使用 offline_access 申请可自动续期的凭据。组织策略和账号权限仍可能限制操作。
-- GitBook 先向 api.github.com/user 验证身份，再把凭据存入仅本机解锁时可访问的钥匙串。应用升级时可继续读取 1.0 的已存登录信息。断开连接只清除本机凭据，若需撤销已授予的权限，请到 [GitHub 授权管理](https://github.com/settings/applications)。不要将个人访问令牌或应用密钥写入源码。
+- VibeBook 先向 api.github.com/user 验证身份，再把凭据存入仅本机解锁时可访问的钥匙串。应用升级时可继续读取 1.0 的已存登录信息。断开连接只清除本机凭据，若需撤销已授予的权限，请到 [GitHub 授权管理](https://github.com/settings/applications)。不要将个人访问令牌或应用密钥写入源码。
 - 登录后使用 [GitHub 的关注列表接口](https://docs.github.com/en/rest/users/followers#list-the-people-the-authenticated-user-follows) 分页读取你主动关注的作者。所有页成功后才替换缓存，退出或更换账号时会清除上一个账号的列表。作者列表合并本机关注，按 GitHub 登录名去重并标明来源。应用不会更改你在 GitHub 的关注关系。已在 GitHub 关注的作者可点「GitHub 已关注」前往官方页面管理。
 - 关注页按每组最多 20 个作者查询近期更新的公开仓库，展示各组最近更新的最多 24 个项目。滚动加载下一组，点作者头像可继续查看该作者的其他项目。网络故障时保留旧数据并提供重试。
 - Star 操作会变更 GitHub 账号，公开回复会写入所选 Issue。应用无独立的评论服务器。请避免把无关评论发给开源维护者。本地喜欢、关注、笔记、收藏和历史不会提交给 GitHub。
@@ -117,4 +121,4 @@ TEST_RUNNER_GITBOOK_NETWORK_TESTS=1 xcodebuild test -project GitBook.xcodeproj -
 
 本项目的原创程序代码按 [MIT License](LICENSE) 开源，版权归 Lin Zhu 所有。第三方仓库内容、截图、头像、标识与商标归各自权利人所有，适用其各自的许可或使用条件。项目图标、品牌、插画和第三方素材不包含在源码的 MIT 授权中。详见[素材与采集来源](Docs/Sources.md)。
 
-GitBook 由 [zhulin025](https://github.com/zhulin025) 独立开发，与 GitHub 及同名文档服务无官方关联。官网代码在 [Gitbook-release](https://github.com/zhulin025/Gitbook-release) 单独维护。
+VibeBook 由 [zhulin025](https://github.com/zhulin025) 独立开发，与 GitHub 无官方关联。官网代码在 [Gitbook-release](https://github.com/zhulin025/Gitbook-release) 单独维护。
